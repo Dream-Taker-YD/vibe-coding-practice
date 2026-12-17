@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much is it? 영어 가게</title>
+<meta name="claude:search" content="초등 4학년 영어 가격 묻고 답하기(How much is it? It's fifty thousand won.) 학습용 웹앱. 물건 카드를 듣고 따라 말하는 복습하기, 한글 물건 이름과 가격을 쓰면 영어 문장을 만들어 읽어 주는 연습하기, 듣기·빈칸·고르기·순서 놓기가 섞인 무작위 10문제 풀기로 구성된 가게 놀이 느낌의 화면.">
+
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E4573D;--cream:#FFF8EC;--teal:#1F8A80;--teal-d:#176A62;--yellow:#FFD166;--ink:#3B2A25;--soft:#F3E3CB;--green:#2BA84A;--wrong:#E04848;--line:#F6F1E8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Jua','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--cream);color:var(--ink);font-size:18px;padding-bottom:110px;-webkit-tap-highlight-color:transparent}
+.en{font-family:'Nunito','Arial Rounded MT Bold',Arial,sans-serif;font-weight:800;letter-spacing:.2px}
+.hidden{display:none!important}
+/* header */
+.stripes{height:18px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,#fff 44px 88px)}
+.topbar{background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;flex-wrap:wrap;border-bottom:4px solid var(--red)}
+.brand{font-size:26px;display:flex;align-items:center;gap:8px}
+.brand small{font-size:16px;color:#8a7468}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+/* buttons */
+.btn{min-height:48px;padding:8px 16px;border:none;border-radius:14px;font-family:inherit;font-size:18px;background:#EFE6D8;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .05s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.yellow{background:var(--yellow)}
+.btn.big{font-size:24px;padding:14px 30px}
+.btn.small{min-height:44px;font-size:16px;padding:6px 12px}
+.btn:disabled{opacity:.5;cursor:default}
+.icon-btn{min-width:48px;min-height:48px;border-radius:50%;border:none;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15);flex-shrink:0}
+.icon-btn.rec{background:#FFD5CF;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+/* tabs */
+.tabs{display:flex;gap:8px;padding:12px 16px 0;max-width:1200px;margin:0 auto}
+.tab{flex:1;min-height:54px;border:none;border-radius:16px 16px 0 0;font-family:inherit;font-size:20px;background:#EADBC4;color:#6b5548;cursor:pointer}
+.tab.active{background:#fff;color:var(--teal-d);box-shadow:0 -3px 0 var(--teal) inset}
+main{max-width:1200px;margin:0 auto;padding:0 16px}
+.screen{display:none;background:#fff;border-radius:0 0 20px 20px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.screen.active{display:block}
+h2{margin:0 0 6px;font-size:28px;font-weight:normal}
+.lead{margin:0 0 14px;color:#6b5548}
+/* key expression */
+.key-box{display:flex;gap:12px;flex-wrap:wrap;background:#E8F5F3;border:3px dashed var(--teal);border-radius:18px;padding:14px;margin-bottom:14px}
+.key-box .kline{flex:1;min-width:250px}
+.key-box .en{font-size:22px;color:var(--teal-d)}
+.key-box .ko{font-size:16px;color:#6b5548}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;background:#EFE6D8;border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{min-height:44px;border:none;border-radius:10px;padding:6px 12px;font-size:16px;background:transparent;cursor:pointer;color:var(--ink)}
+.seg button.on{background:#fff;color:var(--teal-d);box-shadow:0 2px 0 rgba(0,0,0,.1)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:#fff;border:3px solid var(--soft);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card-top{display:flex;align-items:center;gap:12px}
+.item-emoji{font-size:64px;line-height:1}
+.item-name{font-size:22px}
+.item-name small{display:block;font-size:15px;color:#8a7468}
+.pricetag{display:inline-block;background:var(--yellow);padding:6px 14px 6px 24px;border-radius:6px 16px 16px 6px;position:relative;font-size:20px;white-space:nowrap}
+.pricetag::before{content:'';position:absolute;left:8px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff}
+.pricetag.sm{font-size:18px}
+.line{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:var(--line);transition:background .2s}
+.line.speaking{background:#FFF1B8;outline:3px solid var(--yellow)}
+.who{font-size:26px;flex-shrink:0}
+.say{flex:1;font-size:20px;line-height:1.3}
+.ko-hint{font-size:15px;color:#8a7468;padding:0 4px}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.card-actions .btn{flex:1}
+.speak-result{font-size:16px;min-height:0;padding:0 4px;color:var(--teal-d)}
+.next-row{display:flex;justify-content:flex-end;margin-top:20px}
+/* practice */
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.panel{background:#FFFCF6;border:3px solid var(--soft);border-radius:20px;padding:16px}
+.panel h3{margin:0 0 4px;font-size:24px;font-weight:normal}
+.panel p{margin:0 0 10px;color:#6b5548;font-size:16px}
+.input-row{display:flex;gap:8px;align-items:center}
+.input-row input{flex:1;min-width:0;min-height:54px;font-size:22px;padding:8px 14px;border:3px solid #E0D2BC;border-radius:14px;font-family:inherit}
+.input-row input:focus{outline:none;border-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{min-height:44px;border:2px solid #E0D2BC;background:#fff;border-radius:22px;padding:4px 12px;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.result-box{margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.res-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.res-emoji{font-size:60px;line-height:1}
+.res-ko{font-size:22px}
+.tip{font-size:15px;color:#6b5548;background:#FFF3D6;border-radius:12px;padding:8px 10px;margin:0}
+.warn{font-size:17px;color:#9b3324;background:#FDE4DF;border-radius:12px;padding:10px}
+.dialog-box{margin-top:16px;background:#E8F5F3;border-radius:20px;padding:16px}
+.dialog-box h3{margin:0 0 8px;font-weight:normal;font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row.center{justify-content:center}
+.row.end{justify-content:flex-end}
+.log-list{margin:8px 0 0;padding-left:22px}
+.log-list li{margin:4px 0;font-size:17px}
+/* quiz */
+.quiz-start{text-align:center;padding:30px 10px}
+.big-emoji{font-size:90px}
+.q-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.q-num{font-size:22px;color:var(--teal-d)}
+.q-type{background:#FFF3D6;border-radius:20px;padding:4px 14px;font-size:17px}
+.progress{height:14px;background:#EFE6D8;border-radius:10px;margin:10px 0 16px;overflow:hidden}
+.progress div{height:100%;background:var(--teal);border-radius:10px;transition:width .3s}
+.q-prompt{font-size:22px;margin-bottom:12px;line-height:1.5}
+.ctx{display:flex;align-items:center;gap:14px;justify-content:center;margin:6px 0 12px}
+.ctx-emoji{font-size:80px;line-height:1}
+.big-sentence{font-size:28px;text-align:center;background:var(--line);border-radius:16px;padding:14px;margin:8px 0}
+.blank{display:inline-block;min-width:90px;border-bottom:4px solid var(--red);margin:0 6px;color:var(--red);text-align:center}
+.play-btn{display:block;margin:0 auto 14px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opt{min-height:84px;border:3px solid #E8DCC8;background:#fff;border-radius:18px;font-family:inherit;font-size:22px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;flex-wrap:wrap}
+.opt .opt-emoji{font-size:54px;line-height:1}
+.opt.correct{border-color:var(--green);background:#E3F7E6}
+.opt.wrong{border-color:var(--wrong);background:#FDE4E4}
+.opt:disabled{cursor:default;color:var(--ink)}
+.order-answer{min-height:76px;border:3px dashed #D6C4A8;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FFFCF6}
+.order-answer .ph{color:#b09a88;font-size:18px}
+.order-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.tok{min-height:52px;padding:6px 16px;border:none;border-radius:14px;background:var(--yellow);font-size:22px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--ink)}
+.tok.placed{background:#CDEBE7}
+.punct{font-size:28px}
+.feedback{margin-top:16px;border-radius:16px;padding:0}
+.feedback.good,.feedback.bad{padding:14px}
+.feedback.good{background:#E3F7E6}
+.feedback.bad{background:#FDE9E4}
+.fb-title{font-size:24px;margin-bottom:6px}
+.script-line{font-size:22px;padding:4px 8px;border-radius:10px}
+.script-line.speaking{background:#FFF1B8}
+.q-nav{display:flex;justify-content:flex-end;margin-top:14px}
+.result-card{text-align:center}
+.score{font-size:56px;color:var(--teal-d)}
+.stars{font-size:40px}
+.res-list{text-align:left;list-style:none;padding:0;max-width:820px;margin:16px auto}
+.res-list li{padding:8px 12px;border-radius:12px;margin:6px 0;background:var(--line);font-size:17px}
+.res-list li.no{background:#FDE9E4}
+/* caption */
+.caption{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(34,30,28,.92);color:#fff;border-radius:18px;padding:12px 20px;font-size:26px;max-width:94vw;display:flex;gap:10px;align-items:center;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.caption .w{transition:color .1s}
+.caption .w.on{color:var(--yellow);text-decoration:underline}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:17px;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;z-index:60;padding:20px;overflow:auto}
+.modal-box{background:#fff;border-radius:20px;padding:20px;max-width:760px;width:100%}
+.modal-box h2{margin-bottom:10px}
+.modal-box h4{margin:16px 0 6px;font-weight:normal;font-size:20px;color:var(--teal-d)}
+.modal-box label{display:block;margin:6px 0;font-size:17px}
+.modal-box input[type=number],.modal-box input[type=text],.modal-box input[type=password],.modal-box select{min-height:44px;font-size:18px;padding:4px 10px;border:2px solid #E0D2BC;border-radius:10px;font-family:inherit}
+.checks{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;border:2px solid #EFE6D8;border-radius:12px;padding:8px}
+.checks label{display:inline-flex;align-items:center;gap:4px;margin:0;background:var(--line);border-radius:10px;padding:4px 8px;font-size:16px;min-height:40px}
+.note{font-size:15px;color:#8a7468}
+.custom-list li{margin:4px 0}
+@media (max-width:600px){
+  body{font-size:17px}
+  .brand{font-size:21px}
+  .tab{font-size:16px}
+  .opts{grid-template-columns:1fr}
+  .caption{font-size:20px}
+  .big-sentence{font-size:22px}
+  .screen{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<div class="topbar">
+  <div class="brand">🏪 <span class="en">How much is it?</span> <small>영어 가게</small></div>
+  <div class="top-actions">
+    <button class="btn small" id="speedBtn">🐢 천천히</button>
+    <button class="btn small" id="homeBtn">🏠 처음으로</button>
+    <button class="btn small" id="teacherBtn">⚙️ 선생님</button>
+  </div>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" data-go="review">① 복습하기</button>
+  <button class="tab" data-go="practice">② 연습하기</button>
+  <button class="tab" data-go="quiz">③ 문제 풀기</button>
+</nav>
+
+<main>
+  <!-- ① 복습하기 -->
+  <section class="screen active" id="screen-review">
+    <h2>👂 듣고 따라 말해요</h2>
+    <p class="lead">🔊를 누르면 소리가 나오고, 아래에 글자가 함께 나와요. 🎤를 누르고 따라 말해 보세요.</p>
+    <div class="key-box">
+      <div class="kline"><div class="en">How much is it?</div><div class="ko">그것은 얼마예요? (가격을 물을 때)</div></div>
+      <div class="kline"><div class="en">It's fifty thousand won.</div><div class="ko">5만 원이에요. (가격을 말할 때)</div></div>
+    </div>
+    <div class="toolbar">
+      <div class="seg" id="formSeg">
+        <button data-form="this" class="on">How much is this <b>T-shirt</b>?</button>
+        <button data-form="it">How much is <b>it</b>?</button>
+      </div>
+      <button class="btn yellow" id="shuffleAllPrices">🎲 가격 모두 바꾸기</button>
+      <button class="btn primary" id="playAll">▶ 모두 차례로 듣기</button>
+    </div>
+    <div class="grid" id="reviewGrid"></div>
+    <div class="next-row"><button class="btn primary big" data-go="practice">다음: 연습하기 ▶</button></div>
+  </section>
+
+  <!-- ② 연습하기 -->
+  <section class="screen" id="screen-practice">
+    <h2>🛍️ 내가 가게 놀이를 해요</h2>
+    <p class="lead">물건 이름과 가격을 쓰면 영어 문장이 나오고 소리로 읽어 줘요.</p>
+    <div class="p-grid">
+      <div class="panel">
+        <h3>① 무엇을 살까요?</h3>
+        <p>물건 이름을 <b>한글</b>로 써 보세요.</p>
+        <div class="input-row"><input id="itemInput" placeholder="예: 티셔츠" autocomplete="off"><button class="btn primary" id="itemGo">확인</button></div>
+        <div class="chips" id="itemChips"></div>
+        <div class="result-box" id="itemResult"></div>
+      </div>
+      <div class="panel">
+        <h3>② 얼마일까요?</h3>
+        <p id="priceHelp">가격을 숫자(35000)나 한글(3만5천)로 써 보세요.</p>
+        <div class="input-row"><input id="priceInput" placeholder="예: 35000" autocomplete="off"><span style="font-size:22px">원</span><button class="btn primary" id="priceGo">확인</button></div>
+        <div class="chips" id="priceChips"></div>
+        <div class="result-box" id="priceResult"></div>
+      </div>
+    </div>
+    <div class="dialog-box">
+      <h3>💬 우리가 만든 대화</h3>
+      <div id="practiceDialog"><p class="note">①, ②를 하면 여기에 대화가 만들어져요.</p></div>
+      <div class="row">
+        <button class="btn primary" id="playDialog">▶ 대화 전체 듣기</button>
+        <button class="btn yellow" id="addLog">📥 내 대화 모음에 담기</button>
+        <button class="btn red" id="practiceReset">🔄 초기화</button>
+      </div>
+      <div id="logWrap" class="hidden">
+        <h3 style="margin-top:14px">📒 내 대화 모음</h3>
+        <ol class="log-list" id="logList"></ol>
+        <div class="row">
+          <button class="btn small" id="copyLog">📋 글자로 복사</button>
+          <button class="btn small" id="saveLog">💾 파일로 저장</button>
+          <button class="btn small" id="clearLog">🗑️ 모음 비우기</button>
+        </div>
+      </div>
+    </div>
+    <div class="next-row"><button class="btn primary big" data-go="quiz">다음: 문제 풀기 ▶</button></div>
+  </section>
+
+  <!-- ③ 문제 풀기 -->
+  <section class="screen" id="screen-quiz">
+    <div id="quizBox"></div>
+  </section>
+</main>
+
+<div id="caption" class="caption hidden"><span>🔊</span><span id="captionText"></span></div>
+<div id="toast"></div>
+<div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+/* ===================== 기본 데이터 ===================== */
+const BASE_WORDS = [
+  {ko:'티셔츠',en:'T-shirt',e:'👕',syn:['티','반팔티','티샤츠','티셔쓰']},
+  {ko:'만화책',en:'comic book',e:'📚',syn:['만화']},
+  {ko:'드레스',en:'dress',e:'👗',syn:['원피스']},
+  {ko:'모자',en:'cap',e:'🧢',syn:['캡모자','야구모자']},
+  {ko:'가방',en:'bag',e:'🎒',syn:['책가방','배낭']},
+  {ko:'공',en:'ball',e:'⚽'},
+  {ko:'곰 인형',en:'teddy bear',e:'🧸',syn:['곰돌이','곰인형']},
+  {ko:'시계',en:'watch',e:'⌚',syn:['손목시계']},
+  {ko:'우산',en:'umbrella',e:'☂️'},
+  {ko:'목도리',en:'scarf',e:'🧣',syn:['스카프']},
+  {ko:'치마',en:'skirt',e:'👗',syn:['스커트']},
+  {ko:'셔츠',en:'shirt',e:'👔',syn:['와이셔츠']},
+  {ko:'재킷',en:'jacket',e:'🧥',syn:['자켓','점퍼','잠바']},
+  {ko:'코트',en:'coat',e:'🧥',syn:['외투','패딩']},
+  {ko:'수영복',en:'swimsuit',e:'🩱'},
+  {ko:'연필',en:'pencil',e:'✏️'},
+  {ko:'필통',en:'pencil case',e:'🖍️'},
+  {ko:'지우개',en:'eraser',e:'🧽'},
+  {ko:'자',en:'ruler',e:'📏'},
+  {ko:'공책',en:'notebook',e:'📓',syn:['노트']},
+  {ko:'책',en:'book',e:'📕'},
+  {ko:'로봇',en:'robot',e:'🤖'},
+  {ko:'인형',en:'doll',e:'🪆'},
+  {ko:'자전거',en:'bike',e:'🚲'},
+  {ko:'킥보드',en:'scooter',e:'🛴'},
+  {ko:'스케이트보드',en:'skateboard',e:'🛹'},
+  {ko:'게임기',en:'game console',e:'🎮',syn:['게임']},
+  {ko:'휴대폰',en:'phone',e:'📱',syn:['핸드폰','스마트폰','전화기']},
+  {ko:'컴퓨터',en:'computer',e:'💻'},
+  {ko:'노트북',en:'laptop',e:'💻'},
+  {ko:'태블릿',en:'tablet',e:'📱'},
+  {ko:'카메라',en:'camera',e:'📷',syn:['사진기']},
+  {ko:'텔레비전',en:'TV',e:'📺',syn:['티비','tv']},
+  {ko:'기타',en:'guitar',e:'🎸'},
+  {ko:'피아노',en:'piano',e:'🎹'},
+  {ko:'축구공',en:'soccer ball',e:'⚽'},
+  {ko:'야구공',en:'baseball',e:'⚾'},
+  {ko:'농구공',en:'basketball',e:'🏀'},
+  {ko:'연',en:'kite',e:'🪁'},
+  {ko:'풍선',en:'balloon',e:'🎈'},
+  {ko:'퍼즐',en:'puzzle',e:'🧩'},
+  {ko:'텐트',en:'tent',e:'⛺'},
+  {ko:'반지',en:'ring',e:'💍'},
+  {ko:'목걸이',en:'necklace',e:'📿'},
+  {ko:'지갑',en:'wallet',e:'👛'},
+  {ko:'의자',en:'chair',e:'🪑'},
+  {ko:'침대',en:'bed',e:'🛏️'},
+  {ko:'컵',en:'cup',e:'🥤'},
+  {ko:'꽃',en:'flower',e:'🌸'},
+  {ko:'화분',en:'plant',e:'🪴'},
+  {ko:'케이크',en:'cake',e:'🎂'},
+  {ko:'피자',en:'pizza',e:'🍕'},
+  {ko:'햄버거',en:'hamburger',e:'🍔'},
+  {ko:'아이스크림',en:'ice cream',e:'🍦'},
+  {ko:'사과',en:'apple',e:'🍎'},
+  {ko:'바나나',en:'banana',e:'🍌'},
+  {ko:'수박',en:'watermelon',e:'🍉'},
+  {ko:'빵',en:'bread',e:'🍞'},
+  {ko:'우유',en:'milk',e:'🥛'},
+  {ko:'주스',en:'juice',e:'🧃'},
+  {ko:'자동차 장난감',en:'toy car',e:'🚗',syn:['장난감자동차','자동차']},
+  {ko:'비행기 장난감',en:'toy plane',e:'✈️',syn:['장난감비행기','비행기']},
+  {ko:'신발',en:'shoes',e:'👞',pl:true,syn:['구두']},
+  {ko:'운동화',en:'sneakers',e:'👟',pl:true},
+  {ko:'부츠',en:'boots',e:'👢',pl:true,syn:['장화']},
+  {ko:'샌들',en:'sandals',e:'👡',pl:true},
+  {ko:'양말',en:'socks',e:'🧦',pl:true},
+  {ko:'장갑',en:'gloves',e:'🧤',pl:true},
+  {ko:'바지',en:'pants',e:'👖',pl:true,syn:['청바지']},
+  {ko:'안경',en:'glasses',e:'👓',pl:true},
+  {ko:'선글라스',en:'sunglasses',e:'🕶️',pl:true},
+  {ko:'헤드폰',en:'headphones',e:'🎧',pl:true,syn:['헤드셋']},
+  {ko:'가위',en:'scissors',e:'✂️',pl:true},
+  {ko:'크레파스',en:'crayons',e:'🖍️',pl:true,syn:['크레용']}
+];
+const DEFAULT_REVIEW = ['T-shirt','comic book','dress','cap','bag','ball','teddy bear','watch'];
+const DEFAULT_PRICES = {'T-shirt':15000,'comic book':8000,'dress':50000,'cap':12000,'bag':30000,'ball':20000,'teddy bear':40000,'watch':100000};
+const DEFAULTS = {pin:'1234',reviewMax:100000,practiceMax:1000000,quizCount:10,rate:0.85,voiceName:'',reviewItems:DEFAULT_REVIEW.slice(),customWords:[]};
+const STORE_KEY = 'howmuch_shop_v1';
+
+/* ===================== 도움 함수 ===================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function randInt(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function won(p){return p.toLocaleString('ko-KR')+'원';}
+function josa(word,a,b){const c=word.charCodeAt(word.length-1);if(c<0xAC00||c>0xD7A3)return a+'('+b+')';return (c-0xAC00)%28?a:b;}
+let toastTimer=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+
+/* ===================== 설정 저장 ===================== */
+function loadSettings(){
+  try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);return Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),o);}}catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULTS));
+}
+function saveSettings(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(S));return true;}
+  catch(e){toast('이 기기에서는 설정을 저장할 수 없어요. 지금 화면에서는 그대로 쓸 수 있어요.');return false;}
+}
+let S = loadSettings();
+
+/* ===================== 낱말 사전 ===================== */
+function allWords(){return BASE_WORDS.concat(S.customWords||[]);}
+function findByEn(en){const l=String(en).toLowerCase();return allWords().find(w=>w.en.toLowerCase()===l);}
+function squash(s){return String(s).replace(/[\s.,!?~'"]/g,'').toLowerCase();}
+function findItem(raw){
+  let s=String(raw).trim();
+  if(!s) return null;
+  s=s.replace(/^(이|저|그)\s+/,'');
+  const words=allWords();
+  if(/^[a-zA-Z][a-zA-Z\s-]*$/.test(s)){
+    const f=findByEn(s.trim());
+    if(f) return f;
+    return {ko:s.trim(),en:s.trim().toLowerCase().replace(/\s+/g,' '),e:'🛍️',guess:true};
+  }
+  const keyOf=w=>[w.ko].concat(w.syn||[]).map(squash);
+  const q=squash(s);
+  const q2=q.replace(/(을|를|은|는)$/,'');
+  for(const cand of [q,q2]){const hit=words.find(w=>keyOf(w).includes(cand));if(hit) return hit;}
+  let best=null,bestLen=0;
+  words.forEach(w=>keyOf(w).forEach(k=>{if(k.length>=2&&q.includes(k)&&k.length>bestLen){best=w;bestLen=k.length;}}));
+  return best;
+}
+
+/* ===================== 숫자 → 영어 ===================== */
+const ONES=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function under1000(n){const out=[];const h=Math.floor(n/100),r=n%100;if(h)out.push(ONES[h]+' hundred');if(r)out.push(r<20?ONES[r]:TENS[Math.floor(r/10)]+(r%10?'-'+ONES[r%10]:''));return out.join(' ');}
+function numWords(n){if(n===0)return 'zero';const out=[];const m=Math.floor(n/1e6),t=Math.floor((n%1e6)/1000),r=n%1000;if(m)out.push(under1000(m)+' million');if(t)out.push(under1000(t)+' thousand');if(r)out.push(under1000(r));return out.join(' ');}
+
+/* 한글·숫자 가격 읽기: 35000, 3만5천, 오만 원, 백만 */
+const KD={'영':0,'공':0,'일':1,'이':2,'삼':3,'사':4,'오':5,'육':6,'륙':6,'칠':7,'팔':8,'구':9};
+const KU={'십':10,'백':100,'천':1000};
+function parsePrice(raw){
+  const s=String(raw).replace(/[\s,원₩]/g,'');
+  if(!s) return NaN;
+  if(/^\d+$/.test(s)) return parseInt(s,10);
+  let total=0,section=0,num=null,i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/\d/.test(c)){let j=i;while(j<s.length&&/\d/.test(s[j]))j++;num=parseInt(s.slice(i,j),10);i=j;continue;}
+    if(c in KD){num=KD[c];i++;continue;}
+    if(c in KU){section+=(num===null?1:num)*KU[c];num=null;i++;continue;}
+    if(c==='만'){section+=(num===null?0:num);total+=(section||1)*10000;section=0;num=null;i++;continue;}
+    return NaN;
+  }
+  return total+section+(num||0);
+}
+
+/* ===================== 문장 만들기 ===================== */
+function qSentence(w,form){
+  if(form==='it') return w.pl?'How much are they?':'How much is it?';
+  return w.pl?`How much are these ${w.en}?`:`How much is this ${w.en}?`;
+}
+function aSentence(p,pl){return `${pl?"They're":"It's"} ${numWords(p)} won.`;}
+function qKo(w,form){if(form==='it') return w.pl?'그것들은 얼마예요?':'그것은 얼마예요?';return `이 ${w.ko}${josa(w.ko,'은','는')} 얼마예요?`;}
+
+/* ===================== 소리(TTS)와 자막 ===================== */
+let VOICES=[];
+function loadVoices(){try{VOICES=window.speechSynthesis?speechSynthesis.getVoices():[];}catch(e){VOICES=[];}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function enVoices(){return VOICES.filter(v=>/^en/i.test(v.lang));}
+function pickVoice(){
+  const list=enVoices();
+  if(S.voiceName){const v=list.find(v=>v.name===S.voiceName);if(v)return v;}
+  return list.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Samantha|Aria|Jenny|Zira|Ava/i.test(v.name))
+      || list.find(v=>/en[-_]US/i.test(v.lang)) || list[0] || null;
+}
+let speakToken=0,capTimer=null;
+function setCaption(text,hidden){
+  clearTimeout(capTimer);
+  const box=$('#caption'),t=$('#captionText');
+  box.classList.remove('hidden');
+  if(hidden){t.innerHTML='🎧 잘 듣고 골라 보세요!';t.dataset.mode='hidden';return;}
+  t.dataset.mode='';
+  let html='',idx=0;
+  text.split(/(\s+)/).forEach(part=>{
+    if(/^\s+$/.test(part)||part===''){html+=part;}
+    else html+=`<span class="w en" data-s="${idx}">${esc(part)}</span>`;
+    idx+=part.length;
+  });
+  t.innerHTML=html;
+}
+function highlightWord(ci){
+  const spans=$$('#captionText .w');let cur=null;
+  spans.forEach(s=>{if(+s.dataset.s<=ci)cur=s;});
+  spans.forEach(s=>s.classList.toggle('on',s===cur));
+}
+function hideCaptionLater(){clearTimeout(capTimer);capTimer=setTimeout(()=>$('#caption').classList.add('hidden'),2200);}
+function stopSpeak(){
+  speakToken++;
+  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+  $$('.speaking').forEach(x=>x.classList.remove('speaking'));
+}
+function speakLines(items){
+  stopSpeak();
+  const my=speakToken;
+  if(!('speechSynthesis' in window)){
+    if(items[0]&&!items[0].hidden){setCaption(items.map(i=>i.text).join(' '));hideCaptionLater();}
+    toast('이 기기에서는 소리가 나오지 않아요. 글자를 보고 읽어 보세요.');
+    return Promise.resolve();
+  }
+  return new Promise(resolve=>{
+    let i=0;
+    const next=()=>{
+      if(my!==speakToken) return resolve();
+      $$('.speaking').forEach(x=>x.classList.remove('speaking'));
+      if(i>=items.length){hideCaptionLater();return resolve();}
+      const it=items[i++];
+      const u=new SpeechSynthesisUtterance(it.text);
+      u.lang='en-US';const v=pickVoice();if(v)u.voice=v;u.rate=S.rate;
+      setCaption(it.text,it.hidden);
+      if(it.el){it.el.classList.add('speaking');try{it.el.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
+      u.onboundary=e=>{if(!it.hidden&&(e.name==='word'||!e.name))highlightWord(e.charIndex);};
+      let done=false;
+      const fin=d=>{if(done)return;done=true;setTimeout(next,d);};
+      u.onend=()=>fin(380);
+      u.onerror=()=>fin(60);
+      try{speechSynthesis.speak(u);}catch(e){fin(60);}
+    };
+    setTimeout(next,80);
+  });
+}
+function updateSpeedBtn(){$('#speedBtn').textContent=S.rate<0.8?'🐢 천천히':'🐇 보통 빠르기';}
+
+/* ===================== 말하기(음성 인식) ===================== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function normEn(s){
+  return String(s).toLowerCase().replace(/[’']/g,"'")
+    .replace(/\d[\d,]*/g,m=>{const n=parseInt(m.replace(/,/g,''),10);return isNaN(n)?m:' '+numWords(n)+' ';})
+    .replace(/\bit's\b/g,'it is').replace(/\bthey're\b/g,'they are')
+    .replace(/-/g,' ').replace(/[^a-z\s]/g,' ').replace(/\bwon\b/g,'one').replace(/\s+/g,' ').trim();
+}
+function scoreSpeech(target,heard){
+  const t=normEn(target).split(' ').filter(Boolean),pool=normEn(heard).split(' ').filter(Boolean);
+  let hit=0;t.forEach(w=>{const k=pool.indexOf(w);if(k>=0){hit++;pool.splice(k,1);}});
+  return t.length?hit/t.length:0;
+}
+const IN_FRAME=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+let DICT=null,DL=null,dictJob=null;
+if(window.claude&&typeof window.claude.use==='function'){
+  window.claude.use('dictation').then(d=>{
+    if(!d)return;DICT=d;
+    const cur=()=>dictJob;
+    d.onPartial(({text})=>{const j=cur();if(j){j.partial=text;j.out.textContent='🎤 '+(j.final+' '+text).trim();}});
+    d.onFinal(({text})=>{const j=cur();if(j){j.final=(j.final+' '+text).trim();j.partial='';j.out.textContent='🎤 '+j.final;}});
+    d.onState(({state})=>{const j=cur();if(!j)return;if(state==='listening'){j.btn.classList.add('rec');}else if(state==='idle'){j.btn.classList.remove('rec');finishDict(j);}});
+  }).catch(()=>{});
+  window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});
+}
+function showStars(target,heard,outEl){
+  const best=scoreSpeech(target,heard);
+  const msg=best>=0.85?'⭐⭐⭐ 완벽해요!':best>=0.5?'⭐⭐ 잘했어요! 한 번 더 해 볼까요?':'⭐ 다시 듣고 천천히 말해 봐요!';
+  outEl.innerHTML=`${msg}<br><small>내 말: <span class="en">${esc(heard)}</span></small>`;
+}
+function finishDict(j){
+  if(j.doneFlag)return;j.doneFlag=true;clearTimeout(j.timer);
+  if(dictJob===j)dictJob=null;
+  const heard=(j.final+' '+j.partial).trim();
+  if(heard)showStars(j.target,heard,j.out);else j.out.textContent='목소리가 들리지 않았어요. 다시 해 볼까요?';
+}
+function listenFor(target,outEl,btn){
+  stopSpeak();
+  if(IN_FRAME){
+    if(!DICT){outEl.innerHTML='👄 소리 내어 따라 말해 보세요!';return;}
+    if(dictJob){try{DICT.stop();}catch(e){}return;}
+    const j={target,out:outEl,btn,final:'',partial:''};dictJob=j;
+    outEl.textContent='🎤 듣고 있어요… 지금 말해 보세요! (다 말하면 🎤를 한 번 더 눌러요)';
+    DICT.start().catch(()=>{if(dictJob===j)dictJob=null;btn.classList.remove('rec');outEl.innerHTML='👄 소리 내어 따라 말해 보세요!';});
+    j.timer=setTimeout(()=>{try{DICT.stop();}catch(e){}},7000);
+    return;
+  }
+  if(!SR){outEl.innerHTML='👄 소리 내어 따라 말해 보세요! <small>(이 브라우저는 말소리 인식이 안 돼요. 크롬에서 열면 돼요.)</small>';return;}
+  let rec;try{rec=new SR();}catch(e){outEl.textContent='👄 소리 내어 따라 말해 보세요!';return;}
+  rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=3;
+  outEl.innerHTML='🎤 듣고 있어요… 지금 말해 보세요!';btn.classList.add('rec');
+  let got=false;
+  rec.onresult=e=>{
+    got=true;
+    const alts=[...e.results[0]].map(a=>a.transcript);
+    let best=-1,bestT=alts[0];
+    alts.forEach(t=>{const sc=scoreSpeech(target,t);if(sc>best){best=sc;bestT=t;}});
+    const msg=best>=0.85?'⭐⭐⭐ 완벽해요!':best>=0.5?'⭐⭐ 잘했어요! 한 번 더 해 볼까요?':'⭐ 다시 듣고 천천히 말해 봐요!';
+    outEl.innerHTML=`${msg}<br><small>내 말: <span class="en">${esc(bestT)}</span></small>`;
+  };
+  rec.onerror=e=>{
+    got=true;
+    const m={'not-allowed':'마이크를 쓸 수 있게 허락해 주세요.','service-not-allowed':'마이크를 쓸 수 있게 허락해 주세요.','network':'말소리 인식은 인터넷이 연결되어 있어야 해요. 소리 내어 따라 말해 보세요!','no-speech':'목소리가 들리지 않았어요. 다시 해 볼까요?','audio-capture':'마이크를 찾을 수 없어요.'};
+    outEl.textContent='😅 '+(m[e.error]||'잘 듣지 못했어요. 소리 내어 따라 말해 보세요!');
+  };
+  rec.onend=()=>{btn.classList.remove('rec');if(!got)outEl.textContent='목소리가 들리지 않았어요. 다시 해 볼까요?';};
+  try{rec.start();}catch(e){btn.classList.remove('rec');outEl.textContent='👄 소리 내어 따라 말해 보세요!';}
+}
+
+/* 한 줄(대사) 만들기: 🔊 듣기 + 🎤 말하기 */
+function makeLine(who,text,resultEl){
+  const d=document.createElement('div');d.className='line';
+  d.innerHTML=`<span class="who">${who}</span><span class="say en">${esc(text)}</span>`;
+  const play=document.createElement('button');play.className='icon-btn';play.title='듣기';play.textContent='🔊';
+  play.onclick=()=>speakLines([{text,el:d}]);
+  const mic=document.createElement('button');mic.className='icon-btn';mic.title='따라 말하기';mic.textContent='🎤';
+  mic.onclick=()=>listenFor(text,resultEl,mic);
+  d.append(play,mic);
+  return d;
+}
+
+/* ===================== 화면 이동 ===================== */
+let current='review';
+function go(name){
+  stopSpeak();
+  current=name;
+  $$('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+name));
+  $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.go===name));
+  if(name==='quiz'&&!Q.inProgress) showQuizStart();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g) go(g.dataset.go);
+});
+
+/* ===================== ① 복습하기 ===================== */
+let reviewForm='this';
+const reviewPrices={};
+function reviewWords(){
+  const list=(S.reviewItems||[]).map(findByEn).filter(Boolean);
+  return list.length?list:DEFAULT_REVIEW.map(findByEn);
+}
+function randPrice(max){
+  max=Math.max(1000,max);
+  const r=Math.random(),K=Math.floor(max/1000);
+  let p;
+  if(r<0.35&&max>=10000) p=randInt(1,Math.floor(max/10000))*10000;
+  else if(r<0.6) p=randInt(1,Math.min(20,K))*1000;
+  else p=randInt(1,K)*1000;
+  if(Math.random()<0.12&&p+500<=max) p+=500;
+  return p;
+}
+function getReviewPrice(w){
+  let p=reviewPrices[w.en];
+  if(!p||p>S.reviewMax){p=DEFAULT_PRICES[w.en];if(!p||p>S.reviewMax)p=randPrice(S.reviewMax);reviewPrices[w.en]=p;}
+  return p;
+}
+function renderReview(){
+  const grid=$('#reviewGrid');grid.innerHTML='';
+  reviewWords().forEach(w=>{
+    const p=getReviewPrice(w);
+    const q=qSentence(w,reviewForm),a=aSentence(p,w.pl);
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<div class="card-top"><div class="item-emoji">${w.e}</div><div><div class="item-name en">${esc(w.en)}<small>${esc(w.ko)}</small></div><span class="pricetag">${won(p)}</span></div></div>`;
+    const res=document.createElement('div');res.className='speak-result';
+    const lq=makeLine('🙋',q,res),la=makeLine('🧑‍💼',a,res);
+    const hint=document.createElement('div');hint.className='ko-hint';
+    hint.textContent=`🙋 손님: ${qKo(w,reviewForm)}  🧑‍💼 점원: ${won(p)}이에요.`;
+    const act=document.createElement('div');act.className='card-actions';
+    const bPlay=document.createElement('button');bPlay.className='btn primary small';bPlay.textContent='▶ 대화 듣기';
+    bPlay.onclick=()=>speakLines([{text:q,el:lq},{text:a,el:la}]);
+    const bDice=document.createElement('button');bDice.className='btn yellow small';bDice.textContent='🎲 가격 바꾸기';
+    bDice.onclick=()=>{let np;do{np=randPrice(S.reviewMax);}while(np===p&&S.reviewMax>1000);reviewPrices[w.en]=np;renderReview();};
+    act.append(bPlay,bDice);
+    card.append(lq,la,hint,act,res);
+    card._lines=[{text:q,el:lq},{text:a,el:la}];
+    grid.appendChild(card);
+  });
+}
+$$('#formSeg button').forEach(b=>b.onclick=()=>{
+  reviewForm=b.dataset.form;
+  $$('#formSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  stopSpeak();renderReview();
+});
+$('#shuffleAllPrices').onclick=()=>{stopSpeak();reviewWords().forEach(w=>reviewPrices[w.en]=randPrice(S.reviewMax));renderReview();toast('가격표를 모두 바꿨어요! 🎲');};
+$('#playAll').onclick=()=>{const all=[];$$('#reviewGrid .card').forEach(c=>all.push(...c._lines));speakLines(all);};
+
+/* ===================== ② 연습하기 ===================== */
+let pWord=null,pPrice=null,pLog=[];
+const ITEM_CHIPS=['티셔츠','만화책','드레스','모자','운동화','곰 인형','자전거','게임기'];
+const PRICE_CHIPS=['5000','15000','3만','5만 원','12만 5천','100만'];
+function renderPracticeChips(){
+  $('#itemChips').innerHTML='';
+  ITEM_CHIPS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>{$('#itemInput').value=c;doItem();};$('#itemChips').appendChild(b);});
+  $('#priceChips').innerHTML='';
+  PRICE_CHIPS.filter(c=>parsePrice(c)<=S.practiceMax).forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c+(/원$/.test(c)?'':'원');b.onclick=()=>{$('#priceInput').value=c;doPrice();};$('#priceChips').appendChild(b);});
+  $('#priceHelp').innerHTML=`가격을 숫자(35000)나 한글(3만5천)로 써 보세요. <b>${won(S.practiceMax)}</b>까지 쓸 수 있어요.`;
+}
+function doItem(){
+  const raw=$('#itemInput').value.trim();
+  const box=$('#itemResult');box.innerHTML='';
+  if(!raw){box.innerHTML='<div class="warn">물건 이름을 먼저 써 주세요. ✏️</div>';return;}
+  const w=findItem(raw);
+  if(!w){
+    pWord=null;updateDialog();
+    box.innerHTML=`<div class="warn">🤔 '${esc(raw)}'${josa(raw,'은','는')} 아직 우리 가게 사전에 없어요.<br>위의 낱말을 눌러 보거나, 선생님께 영어 이름을 물어봐요. 영어로 써도 돼요!</div>`;
+    return;
+  }
+  pWord=w;
+  const q=qSentence(w,'this');
+  const res=document.createElement('div');res.className='speak-result';
+  box.innerHTML=`<div class="res-head"><div class="res-emoji">${w.e}</div><div class="res-ko">${esc(w.ko)} = <span class="en">${esc(w.en)}</span></div></div>`;
+  const line=makeLine('🙋',q,res);
+  box.append(line,res);
+  const tip=document.createElement('p');tip.className='tip';
+  tip.innerHTML=w.pl
+    ? `💡 ${esc(w.ko)}처럼 두 개가 한 쌍인 물건은 <span class="en">How much are these ${esc(w.en)}?</span> 라고 물어요. 손으로 가리키며 <span class="en">How much are they?</span> 라고 해도 돼요.`
+    : `💡 물건을 손으로 가리키며 <span class="en">How much is it?</span> 이라고 물어도 돼요.`;
+  if(w.guess) tip.innerHTML+='<br>✏️ 사전에 없는 낱말이라 쓴 영어를 그대로 넣었어요.';
+  box.append(tip);
+  speakLines([{text:q,el:line}]);
+  updateDialog();
+}
+function doPrice(){
+  const raw=$('#priceInput').value.trim();
+  const box=$('#priceResult');box.innerHTML='';
+  if(!raw){box.innerHTML='<div class="warn">가격을 먼저 써 주세요. ✏️</div>';return;}
+  const p=parsePrice(raw);
+  if(isNaN(p)||p<=0){pPrice=null;updateDialog();box.innerHTML='<div class="warn">😅 가격을 알아보지 못했어요. 35000처럼 숫자로 써 볼까요?</div>';return;}
+  if(p>S.practiceMax){pPrice=null;updateDialog();box.innerHTML=`<div class="warn">가격은 <b>${won(S.practiceMax)}</b>까지만 쓸 수 있어요. 조금 더 작은 가격으로 써 볼까요?</div>`;return;}
+  pPrice=p;
+  const pl=pWord?pWord.pl:false;
+  const a=aSentence(p,pl);
+  const res=document.createElement('div');res.className='speak-result';
+  box.innerHTML=`<div class="res-head"><span class="pricetag" style="font-size:26px">${won(p)}</span></div>`;
+  const line=makeLine('🧑‍💼',a,res);
+  box.append(line,res);
+  if(p>=1000&&p<1000000&&p%1000===0){
+    const k=p/1000;
+    const tip=document.createElement('p');tip.className='tip';
+    tip.innerHTML=`💡 영어는 <b>천(1,000) = <span class="en">thousand</span></b>로 세어요.<br>${won(p).replace('원','')} = ${k} × 1,000 → <span class="en">${numWords(k)} thousand</span>`;
+    box.append(tip);
+  }else if(p===1000000){
+    const tip=document.createElement('p');tip.className='tip';
+    tip.innerHTML='💡 백만(1,000,000)은 영어로 <span class="en">one million</span>이에요.';
+    box.append(tip);
+  }
+  speakLines([{text:a,el:line}]);
+  updateDialog();
+}
+let dialogLines=[];
+function updateDialog(){
+  const box=$('#practiceDialog');box.innerHTML='';dialogLines=[];
+  if(!pWord&&!pPrice){box.innerHTML='<p class="note">①, ②를 하면 여기에 대화가 만들어져요.</p>';return;}
+  const res=document.createElement('div');res.className='speak-result';
+  if(pWord){const q=qSentence(pWord,'this');const l=makeLine('🙋',q,res);box.append(l);dialogLines.push({text:q,el:l});}
+  else box.insertAdjacentHTML('beforeend','<p class="note">① 물건 이름을 써 보세요.</p>');
+  if(pPrice){const a=aSentence(pPrice,pWord?pWord.pl:false);const l=makeLine('🧑‍💼',a,res);box.append(l);dialogLines.push({text:a,el:l});}
+  else box.insertAdjacentHTML('beforeend','<p class="note">② 가격을 써 보세요.</p>');
+  box.append(res);
+}
+$('#playDialog').onclick=()=>{if(!dialogLines.length){toast('먼저 물건과 가격을 써 보세요!');return;}speakLines(dialogLines.slice());};
+$('#addLog').onclick=()=>{
+  if(!pWord||!pPrice){toast('물건과 가격을 모두 써야 담을 수 있어요.');return;}
+  pLog.push({e:pWord.e,q:qSentence(pWord,'this'),a:aSentence(pPrice,pWord.pl),p:pPrice});
+  renderLog();toast('대화 모음에 담았어요! 📥');
+};
+function renderLog(){
+  $('#logWrap').classList.toggle('hidden',!pLog.length);
+  $('#logList').innerHTML=pLog.map(l=>`<li>${l.e} <span class="en">${esc(l.q)} — ${esc(l.a)}</span> (${won(l.p)})</li>`).join('');
+}
+function logText(){return '[How much is it? 영어 가게] 내 대화 모음\n'+pLog.map((l,i)=>`${i+1}. ${l.q} / ${l.a} (${won(l.p)})`).join('\n');}
+$('#copyLog').onclick=()=>copyText(logText());
+$('#saveLog').onclick=()=>saveText(logText(),'내_대화_모음.txt');
+$('#clearLog').onclick=()=>{pLog=[];renderLog();};
+function practiceReset(){
+  stopSpeak();pWord=null;pPrice=null;
+  $('#itemInput').value='';$('#priceInput').value='';
+  $('#itemResult').innerHTML='';$('#priceResult').innerHTML='';
+  updateDialog();$('#itemInput').focus();
+}
+$('#practiceReset').onclick=()=>{practiceReset();toast('처음부터 다시 해 봐요! 🔄');};
+$('#itemGo').onclick=doItem;$('#priceGo').onclick=doPrice;
+$('#itemInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();doItem();}});
+$('#priceInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();doPrice();}});
+
+/* ===================== 복사·저장 ===================== */
+function copyText(t){
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();toast(ok?'복사했어요! 패들렛이나 다채움에 붙여 넣어 보세요. 📋':'복사가 안 돼요. 파일로 저장해 보세요.');};
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast('복사했어요! 패들렛이나 다채움에 붙여 넣어 보세요. 📋'),fallback);}else fallback();}catch(e){fallback();}
+}
+function saveText(t,name){
+  if(IN_FRAME){
+    if(!DL){toast('여기서는 파일 저장이 안 돼요. 📋 복사 버튼을 써 주세요.');return;}
+    DL.save({filename:name,data:t}).then(()=>toast('파일로 저장했어요! 💾')).catch(()=>toast('저장이 안 됐어요. 📋 복사 버튼을 써 주세요.'));
+    return;
+  }
+  try{const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);toast('파일로 저장했어요! 💾');}
+  catch(e){toast('저장이 안 돼요. 복사하기를 써 보세요.');}
+}
+
+/* ===================== ③ 문제 풀기 ===================== */
+const Q={list:[],i:0,results:[],inProgress:false};
+function qMax(){return Math.max(2000,S.reviewMax);}
+function quizPool(){
+  const p=reviewWords().filter(w=>!w.pl);
+  DEFAULT_REVIEW.map(findByEn).forEach(w=>{if(p.length<4&&w&&!p.includes(w))p.push(w);});
+  return p;
+}
+function others(pool,w,n){return shuffle(pool.filter(x=>x!==w)).slice(0,n);}
+function pickDistractPrices(p,max,n){
+  const first=[],rest=new Set();const k=p/1000;
+  if(Number.isInteger(k)){
+    if(k>=13&&k<=19&&(k-10)*10000<=max) first.push((k-10)*10000);
+    if(k%10===0&&k>=30&&k<=90) first.push((k/10+10)*1000);
+    if(k>=13&&k<=19) first.push((k-10)*10*1000);
+  }
+  [p+1000,p-1000,p+10000,p-10000,p*2,p/2,p+5000,p-5000].forEach(x=>rest.add(x));
+  const ok=x=>x>0&&x<=Math.max(max,p)&&x!==p&&x%500===0;
+  let out=[...new Set(first)].filter(ok);
+  shuffle([...rest]).filter(ok).forEach(x=>{if(!out.includes(x))out.push(x);});
+  let guard=0;
+  while(out.length<n&&guard++<100){const r=randPrice(max);if(r!==p&&!out.includes(r))out.push(r);}
+  return out.slice(0,n);
+}
+function ctxHtml(w,p){return `<div class="ctx"><span class="ctx-emoji">${w.e}</span>${p?`<span class="pricetag">${won(p)}</span>`:''}</div>`;}
+function priceOpt(p,ok){return {html:`<span class="pricetag">${won(p)}</span>`,ok};}
+
+const GEN={
+  listenPicture(){
+    const pool=quizPool(),w=pick(pool),p=randPrice(qMax());
+    const [d1,d2]=pickDistractPrices(p,qMax(),2);const [w2,w3]=others(pool,w,2);
+    const opts=shuffle([{w,p,ok:true},{w,p:d1},{w:w2,p},{w:w3,p:d2}]);
+    const s=[qSentence(w,'this'),aSentence(p)];
+    return {type:'listenPicture',label:'🎧 듣고 알맞은 그림 고르기',prompt:'잘 듣고, 알맞은 그림을 골라 보세요.',audio:s,hideText:true,script:s,
+      options:opts.map(o=>({html:`<span class="opt-emoji">${o.w.e}</span><span class="pricetag sm">${won(o.p)}</span>`,ok:!!o.ok}))};
+  },
+  listenPrice(){
+    const p=randPrice(qMax());const ds=pickDistractPrices(p,qMax(),3);
+    const s=[aSentence(p)];
+    return {type:'listenPrice',label:'🎧 듣고 알맞은 가격 고르기',prompt:'잘 듣고, 알맞은 가격표를 골라 보세요.',audio:s,hideText:true,script:s,
+      options:shuffle([priceOpt(p,true),...ds.map(d=>priceOpt(d,false))])};
+  },
+  fillBlank(){
+    const pool=quizPool(),w=pick(pool),p=randPrice(qMax()),nw=numWords(p);
+    const v=randInt(0,5);let before,after,ans,chips;
+    switch(v){
+      case 0:before='How';after=`is this ${w.en}?`;ans='much';chips=['much','many','is','it'];break;
+      case 1:before='How much';after=`this ${w.en}?`;ans='is';chips=['is','are','it','much'];break;
+      case 2:before='';after=`${nw} won.`;ans="It's";chips=["It's",'Is','How','This'];break;
+      case 3:before=`It's ${nw}`;after='.';ans='won';chips=['won','one','much','is'];break;
+      case 4:before='How much is this';after='?';ans=w.en;chips=[w.en,...others(pool,w,3).map(x=>x.en)];break;
+      default:before="It's";after='won.';ans=nw;chips=[nw,...pickDistractPrices(p,qMax(),3).map(numWords)];
+    }
+    const isQ=(v<2||v===4);
+    const full=isQ?qSentence(w,'this'):aSentence(p);
+    return {type:'fillBlank',label:'✏️ 빈칸에 알맞은 말 고르기',
+      prompt:`${ctxHtml(w,isQ&&v!==4?0:p)}<div class="big-sentence en">${esc(before)} <span class="blank">?</span> ${esc(after)}</div>빈칸에 들어갈 알맞은 말을 골라 보세요.`,
+      script:[full],options:shuffle(chips.map(c=>({html:`<span class="en">${esc(c)}</span>`,ok:c===ans})))};
+  },
+  mcSentence(){
+    const pool=quizPool(),w=pick(pool),p=randPrice(qMax());
+    if(Math.random()<0.5){
+      const ds=pickDistractPrices(p,qMax(),3);
+      return {type:'mcSentence',label:'🛒 알맞은 대답 고르기',
+        prompt:`${ctxHtml(w,p)}손님이 <span class="en">“${esc(qSentence(w,'this'))}”</span> 하고 물었어요.<br>점원의 알맞은 대답은 무엇일까요?`,
+        script:[qSentence(w,'this'),aSentence(p)],
+        options:shuffle([{t:aSentence(p),ok:true},...ds.map(d=>({t:aSentence(d),ok:false}))]).map(o=>({html:`<span class="en">${esc(o.t)}</span>`,ok:o.ok}))};
+    }
+    const w2=others(pool,w,1)[0];
+    const cand=shuffle([`How many is this ${w.en}?`,`How much is this ${w2.en}?`,`What is this ${w.en}?`,`How much are this ${w.en}?`]).slice(0,3);
+    return {type:'mcSentence',label:'🛒 알맞은 질문 고르기',
+      prompt:`${ctxHtml(w,0)}이 물건의 <b>가격을 묻는 말</b>로 알맞은 것은 무엇일까요?`,
+      script:[qSentence(w,'this')],
+      options:shuffle([{t:qSentence(w,'this'),ok:true},...cand.map(t=>({t,ok:false}))]).map(o=>({html:`<span class="en">${esc(o.t)}</span>`,ok:o.ok}))};
+  },
+  mcNumber(){
+    const p=randPrice(qMax());const ds=pickDistractPrices(p,qMax(),3);
+    const s=[aSentence(p)];
+    return {type:'mcNumber',label:'🔢 문장에 맞는 가격표 고르기',
+      prompt:`<div class="big-sentence en">${esc(aSentence(p))}</div>이 문장에 알맞은 가격표를 골라 보세요.`,audio:s,hideText:false,script:s,
+      options:shuffle([priceOpt(p,true),...ds.map(d=>priceOpt(d,false))])};
+  },
+  order(){
+    const pool=quizPool(),w=pick(pool);let p=randPrice(qMax());
+    let tokens,end,sentence,ctx;
+    if(Math.random()<0.6){tokens=['How','much','is','this',w.en];end='?';sentence=qSentence(w,'this');ctx=ctxHtml(w,0);}
+    else{let g=0;while(numWords(p).split(' ').length>3&&g++<30)p=randPrice(qMax());tokens=["It's",...numWords(p).split(' '),'won'];end='.';sentence=aSentence(p);ctx=ctxHtml(w,p);}
+    return {type:'order',label:'🧩 낱말을 순서대로 놓기',prompt:`${ctx}낱말을 차례대로 눌러 알맞은 문장을 만들어 보세요.`,tokens,end,script:[sentence]};
+  }
+};
+const QTYPES=Object.keys(GEN);
+function makeQuiz(){
+  const n=Math.min(20,Math.max(3,S.quizCount|0||10));
+  let types=shuffle(QTYPES.slice());
+  while(types.length<n) types.push(pick(QTYPES));
+  types=shuffle(types.slice(0,n));
+  return types.map(t=>GEN[t]());
+}
+function showQuizStart(){
+  Q.inProgress=false;
+  $('#quizBox').innerHTML=`<div class="quiz-start"><div class="big-emoji">🛍️</div><h2>무작위 문제 풀기</h2>
+    <p class="lead">듣기, 빈칸 채우기, 고르기, 순서대로 놓기 문제가 섞여서 <b>${Math.min(20,Math.max(3,S.quizCount|0||10))}문제</b> 나와요.<br>풀 때마다 문제가 바뀌어요!</p>
+    <button class="btn primary big" id="quizStart">시작하기 ▶</button></div>`;
+  $('#quizStart').onclick=()=>startQuiz(makeQuiz());
+}
+function startQuiz(list){Q.list=list;Q.i=0;Q.results=[];Q.inProgress=true;showQuestion();}
+function showQuestion(){
+  stopSpeak();
+  const q=Q.list[Q.i];q.done=false;
+  const box=$('#quizBox');
+  box.innerHTML=`<div class="q-head"><span class="q-num">문제 ${Q.i+1} / ${Q.list.length}</span><span class="q-type">${q.label}</span></div>
+    <div class="progress"><div style="width:${Q.i/Q.list.length*100}%"></div></div>
+    <div class="q-prompt">${q.prompt}</div>
+    ${q.audio?'<button class="btn yellow play-btn" id="qPlay">🔊 듣기</button>':''}
+    <div id="qBody"></div>
+    <div class="feedback" id="qFeedback"></div>
+    <div class="q-nav"><button class="btn primary big hidden" id="qNext">${Q.i===Q.list.length-1?'결과 보기 🏁':'다음 문제 ▶'}</button></div>`;
+  if(q.audio){
+    $('#qPlay').onclick=()=>speakLines(q.audio.map(t=>({text:t,hidden:q.hideText&&!q.done})));
+    if(q.hideText) setTimeout(()=>{if(Q.list[Q.i]===q&&!q.done&&current==='quiz')$('#qPlay').click();},450);
+  }
+  if(q.type==='order') renderOrder(q); else renderOptions(q);
+  $('#qNext').onclick=nextQuestion;
+  window.scrollTo(0,0);
+}
+function renderOptions(q){
+  const wrap=document.createElement('div');wrap.className='opts';
+  q.options.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o.html;b.onclick=()=>answer(q,o.ok,b);o.el=b;wrap.appendChild(b);});
+  $('#qBody').appendChild(wrap);
+}
+function answer(q,ok,btn){
+  if(q.done)return;q.done=true;
+  $$('.opt').forEach(b=>b.disabled=true);
+  q.options.forEach(o=>{if(o.ok&&o.el)o.el.classList.add('correct');});
+  if(!ok&&btn)btn.classList.add('wrong');
+  finishQuestion(q,ok);
+}
+function renderOrder(q){
+  let bank=q.tokens.map((t,i)=>({t,i}));
+  let g=0;do{shuffle(bank);}while(bank.map(x=>x.t).join(' ')===q.tokens.join(' ')&&g++<10);
+  q.placed=[];
+  $('#qBody').innerHTML=`<div class="order-answer" id="ordAns"></div><div class="order-bank" id="ordBank"></div>
+    <div class="row center"><button class="btn" id="ordReset">↩️ 다시 놓기</button><button class="btn primary" id="ordCheck">확인하기</button></div>`;
+  const draw=()=>{
+    const ans=$('#ordAns');ans.innerHTML='';
+    if(!q.placed.length) ans.innerHTML='<span class="ph">아래 낱말을 눌러 여기에 놓아요 👇</span>';
+    q.placed.forEach(tok=>{const b=document.createElement('button');b.className='tok placed en';b.textContent=tok.t;b.onclick=()=>{if(q.done)return;q.placed=q.placed.filter(x=>x!==tok);draw();};ans.appendChild(b);});
+    if(q.placed.length) ans.insertAdjacentHTML('beforeend',`<span class="punct en">${q.end}</span>`);
+    const bk=$('#ordBank');bk.innerHTML='';
+    bank.forEach(tok=>{if(q.placed.includes(tok))return;const b=document.createElement('button');b.className='tok en';b.textContent=tok.t;b.onclick=()=>{if(q.done)return;q.placed.push(tok);draw();};bk.appendChild(b);});
+  };
+  draw();
+  $('#ordReset').onclick=()=>{if(q.done)return;q.placed=[];draw();};
+  $('#ordCheck').onclick=()=>{
+    if(q.done)return;
+    if(q.placed.length<q.tokens.length){toast('낱말을 모두 놓아 주세요!');return;}
+    const ok=q.placed.map(x=>x.t).join(' ')===q.tokens.join(' ');
+    q.done=true;$('#ordReset').disabled=true;$('#ordCheck').disabled=true;
+    $('#ordAns').style.borderColor=ok?'var(--green)':'var(--wrong)';
+    finishQuestion(q,ok);
+  };
+}
+function finishQuestion(q,ok){
+  Q.results.push({q,ok});
+  beep(ok);
+  const fb=$('#qFeedback');
+  fb.className='feedback '+(ok?'good':'bad');
+  fb.innerHTML=`<div class="fb-title">${ok?'정답이에요! 🎉':'아쉬워요! 정답 문장을 확인해 봐요 💪'}</div>
+    <div>${q.script.map(t=>`<div class="en script-line">${esc(t)}</div>`).join('')}</div>
+    <div class="row"><button class="btn small" id="fbPlay">🔊 문장 다시 듣기</button></div>`;
+  const lines=[...fb.querySelectorAll('.script-line')];
+  const play=()=>speakLines(q.script.map((t,i)=>({text:t,el:lines[i]})));
+  $('#fbPlay').onclick=play;
+  setTimeout(()=>{if(Q.list[Q.i]===q)play();},450);
+  $('#qNext').classList.remove('hidden');
+}
+function nextQuestion(){stopSpeak();Q.i++;if(Q.i>=Q.list.length)showResult();else showQuestion();}
+function showResult(){
+  Q.inProgress=false;
+  const n=Q.results.length,score=Q.results.filter(r=>r.ok).length,ratio=n?score/n:0;
+  const stars=ratio>=0.9?'⭐⭐⭐':ratio>=0.6?'⭐⭐':'⭐';
+  const msg=ratio===1?'모두 맞혔어요! 영어 가게 최고 점원이에요! 🏆':ratio>=0.7?'아주 잘했어요! 틀린 문제를 한 번 더 확인해 봐요.':'괜찮아요! 복습하기에서 다시 듣고 도전해 봐요. 💪';
+  const wrong=Q.results.filter(r=>!r.ok);
+  $('#quizBox').innerHTML=`<div class="result-card"><div class="big-emoji">🧾</div><h2>문제 풀기 결과</h2>
+    <div class="stars">${stars}</div><div class="score">${score} / ${n}</div><p class="lead">${msg}</p>
+    <ul class="res-list">${Q.results.map((r,i)=>`<li class="${r.ok?'ok':'no'}">${r.ok?'⭕':'❌'} <b>${i+1}.</b> ${esc(r.q.label)}<br><span class="en">${esc(r.q.script.join(' '))}</span></li>`).join('')}</ul>
+    <div class="row center">
+      <button class="btn primary" id="rNew">🎲 새 문제로 다시 풀기</button>
+      ${wrong.length?'<button class="btn yellow" id="rWrong">❌ 틀린 문제만 다시 풀기</button>':''}
+      <button class="btn" id="rCopy">📋 결과 복사</button>
+      <button class="btn" id="rSave">💾 결과 저장</button>
+      <button class="btn" data-go="review">👂 복습하러 가기</button>
+    </div></div>`;
+  $('#rNew').onclick=()=>startQuiz(makeQuiz());
+  if(wrong.length) $('#rWrong').onclick=()=>startQuiz(wrong.map(r=>retryCopy(r.q)));
+  const text=resultText(score,n);
+  $('#rCopy').onclick=()=>copyText(text);
+  $('#rSave').onclick=()=>saveText(text,'영어가게_문제풀기_결과.txt');
+  window.scrollTo(0,0);
+}
+function retryCopy(q){
+  const c=Object.assign({},q,{done:false,placed:[]});
+  if(q.options) c.options=shuffle(q.options.map(o=>({html:o.html,ok:o.ok})));
+  return c;
+}
+function resultText(score,n){
+  const d=new Date();
+  return `[How much is it? 영어 가게] 문제 풀기 결과\n날짜: ${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.\n점수: ${score} / ${n}\n`+
+    Q.results.map((r,i)=>`${i+1}. ${r.ok?'⭕':'❌'} ${r.q.label.replace(/^\S+\s/,'')} — ${r.q.script.join(' ')}`).join('\n');
+}
+let AC=null;
+function beep(ok){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime,notes=ok?[660,880]:[300,220];
+    notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;const s=t+i*0.12;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(0.18,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+0.18);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+0.2);});
+  }catch(e){}
+}
+
+/* ===================== 교사 모드 ===================== */
+function showModal(html){$('#modalBox').innerHTML=html;$('#modal').classList.remove('hidden');}
+function closeModal(){$('#modal').classList.add('hidden');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal();});
+function openTeacher(){
+  stopSpeak();
+  showModal(`<h2>⚙️ 선생님 모드</h2><p>비밀번호(PIN)를 입력하세요.</p>
+    <div class="input-row"><input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn primary" id="pinOk">들어가기</button></div>
+    <p class="note">PIN은 학생이 실수로 설정을 바꾸지 않게 막는 장치예요. 보안 장치는 아니에요.</p>
+    <div class="row end"><button class="btn" data-close>닫기</button></div>`);
+  const tryPin=()=>{if($('#pinIn').value===String(S.pin))teacherPanel();else{toast('PIN이 맞지 않아요.');$('#pinIn').value='';}};
+  $('#pinOk').onclick=tryPin;
+  $('#pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin();});
+  setTimeout(()=>$('#pinIn').focus(),50);
+}
+function teacherPanel(){
+  const sing=allWords();
+  const voices=enVoices();
+  showModal(`<h2>⚙️ 선생님 모드</h2>
+    <h4>💰 가격 범위</h4>
+    <label>복습하기·문제 풀기 최대 가격: <input type="number" id="tReviewMax" min="1000" step="1000" value="${S.reviewMax}"> 원 <span class="note">(기본 100,000원)</span></label>
+    <label>연습하기 최대 가격: <input type="number" id="tPracticeMax" min="1000" max="999999000" step="1000" value="${S.practiceMax}"> 원 <span class="note">(기본 1,000,000원)</span></label>
+    <h4>📝 문제 풀기</h4>
+    <label>문제 수: <input type="number" id="tCount" min="3" max="20" value="${S.quizCount}"> 문제 <span class="note">(3~20)</span></label>
+    <h4>🔊 소리</h4>
+    <label>말하기 빠르기: <input type="range" id="tRate" min="0.6" max="1.1" step="0.05" value="${S.rate}"> <span id="tRateV">${S.rate}</span> <button class="btn small" id="tTry">미리 듣기</button></label>
+    <label>영어 목소리: <select id="tVoice"><option value="">자동 선택</option>${voices.map(v=>`<option value="${esc(v.name)}" ${v.name===S.voiceName?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>
+    ${voices.length?'':'<p class="note">영어 목소리를 찾지 못했어요. 크롬에서 열면 영어 목소리가 나와요.</p>'}
+    <h4>🧺 복습하기 화면에 나올 물건</h4>
+    <div class="checks" id="tItems">${sing.map(w=>`<label><input type="checkbox" value="${esc(w.en)}" ${S.reviewItems.includes(w.en)?'checked':''}>${w.e} ${esc(w.ko)}</label>`).join('')}</div>
+    <p class="note">문제 풀기도 여기에서 고른 물건으로 나와요. (쌍으로 된 물건은 문제에서 빠져요.) 4개 이상 골라 주세요.</p>
+    <h4>➕ 낱말 추가하기</h4>
+    <div class="row" style="margin-top:0">
+      <input type="text" id="nKo" placeholder="한글 (예: 줄넘기)" style="width:150px">
+      <input type="text" id="nEn" placeholder="영어 (예: jump rope)" style="width:170px">
+      <input type="text" id="nEmoji" placeholder="그림 🛍️" style="width:80px">
+      <label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="nPl">한 쌍인 물건</label>
+      <button class="btn small" id="nAdd">추가</button>
+    </div>
+    <ul class="custom-list" id="customList"></ul>
+    <h4>🔑 PIN 바꾸기</h4>
+    <label>새 PIN: <input type="password" id="tPin" maxlength="8" placeholder="바꿀 때만 입력" inputmode="numeric"></label>
+    <div class="row end">
+      <button class="btn red" id="tReset">전체 초기화</button>
+      <button class="btn" data-close>닫기</button>
+      <button class="btn primary" id="tSave">저장하기</button>
+    </div>`);
+  $('#tRate').oninput=e=>$('#tRateV').textContent=e.target.value;
+  $('#tTry').onclick=()=>{const old=S.rate,ov=S.voiceName;S.rate=parseFloat($('#tRate').value);S.voiceName=$('#tVoice').value;speakLines([{text:"How much is this T-shirt? It's fifteen thousand won."}]).then(()=>{});setTimeout(()=>{S.rate=old;S.voiceName=ov;},100);};
+  const drawCustom=()=>{
+    $('#customList').innerHTML=(S.customWords||[]).map((w,i)=>`<li>${w.e} ${esc(w.ko)} = <span class="en">${esc(w.en)}</span>${w.pl?' (쌍)':''} <button class="btn small" data-del="${i}">삭제</button></li>`).join('')||'<li class="note">추가한 낱말이 없어요.</li>';
+    $$('#customList [data-del]').forEach(b=>b.onclick=()=>{S.customWords.splice(+b.dataset.del,1);saveSettings();drawCustom();});
+  };
+  drawCustom();
+  $('#nAdd').onclick=()=>{
+    const ko=$('#nKo').value.trim(),en=$('#nEn').value.trim();
+    if(!ko||!en){toast('한글과 영어를 모두 써 주세요.');return;}
+    if(!/^[a-zA-Z][a-zA-Z\s-]*$/.test(en)){toast('영어 이름은 알파벳으로 써 주세요.');return;}
+    S.customWords=S.customWords||[];
+    S.customWords.push({ko,en,e:$('#nEmoji').value.trim()||'🛍️',pl:$('#nPl').checked});
+    saveSettings();$('#nKo').value='';$('#nEn').value='';$('#nEmoji').value='';$('#nPl').checked=false;
+    drawCustom();toast('낱말을 추가했어요! 연습하기에서 쓸 수 있어요.');
+  };
+  $('#tSave').onclick=()=>{
+    const rm=parseInt($('#tReviewMax').value,10),pm=parseInt($('#tPracticeMax').value,10),qc=parseInt($('#tCount').value,10);
+    if(!(rm>=1000)||!(pm>=1000)){toast('가격은 1,000원 이상으로 써 주세요.');return;}
+    if(pm>999999000){toast('연습하기 최대 가격이 너무 커요.');return;}
+    const items=$$('#tItems input:checked').map(i=>i.value);
+    if(items.length<4){toast('복습할 물건을 4개 이상 골라 주세요.');return;}
+    S.reviewMax=rm;S.practiceMax=pm;S.quizCount=Math.min(20,Math.max(3,qc||10));
+    S.rate=parseFloat($('#tRate').value);S.voiceName=$('#tVoice').value;S.reviewItems=items;
+    const np=$('#tPin').value.trim();if(np)S.pin=np;
+    saveSettings();refreshAll();closeModal();toast('저장했어요! ✅');
+  };
+  $('#tReset').onclick=e=>{
+    const b=e.currentTarget;
+    if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 초기화할까요? 한 번 더 누르세요';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='전체 초기화';}},4000);return;}
+    S=JSON.parse(JSON.stringify(DEFAULTS));
+    try{localStorage.removeItem(STORE_KEY);}catch(e){}
+    Object.keys(reviewPrices).forEach(k=>delete reviewPrices[k]);
+    refreshAll();closeModal();toast('처음 상태로 되돌렸어요.');
+  };
+}
+function refreshAll(){
+  updateSpeedBtn();renderReview();renderPracticeChips();
+  if(current==='quiz'&&!Q.inProgress)showQuizStart();
+}
+
+/* ===================== 시작 ===================== */
+$('#teacherBtn').onclick=openTeacher;
+$('#homeBtn').onclick=()=>{Q.inProgress=false;practiceReset();go('review');};
+$('#speedBtn').onclick=()=>{S.rate=S.rate<0.8?0.92:0.72;saveSettings();updateSpeedBtn();toast(S.rate<0.8?'🐢 천천히 읽어 줄게요':'🐇 보통 빠르기로 읽어 줄게요');};
+updateSpeedBtn();
+renderReview();
+renderPracticeChips();
+updateDialog();
+showQuizStart();
+</script>
+</body>
+</html>
